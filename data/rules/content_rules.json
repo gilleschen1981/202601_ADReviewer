@@ -1,0 +1,246 @@
+[
+  {
+    "id": "SCQAtemplate",
+    "name": "AD Follows SCQA Template",
+    "description": "AD documents must include all four parts of SCQA: Situation (context/background), Complication (conflicts/challenges), Question (problems), and Answer (solutions). Check if the document contains these four distinct sections or chapters, usually identified by headers or keywords. Missing any part is considered non-compliant.\n\n**Important Notes**:\n- **Q&A Format**: When documents use a Q&A format, an 'Answers' section (plural) containing detailed answers to multiple questions is equivalent to the 'Answer' section. If you find 'Answers' with clear solutions proposed (e.g., 'Answer: We propose Option X'), that satisfies the Answer requirement.\n- **Extra Sections Are OK**: Documents may contain additional sections beyond SCQA (e.g., Consequences, Conclusion, Appendix). Only flag MISSING sections, not extra ones. The presence of non-SCQA sections is not a violation.\n- **Focus on Content**: If the answer/solution is clearly stated within the 'Answers' section (even in Q&A format), do NOT flag it as missing.\n\n**Detection Strategy**:\n1. **Primary check**: Look for explicit section headers matching SCQA parts or their variations (see metadata.check_for.section_variations)\n2. **Secondary check**: If headers are missing but content exists addressing that SCQA part, only flag as violation if a part is **completely absent** (no content addressing it)\n3. **Severity grading**: Missing 2+ SCQA parts = score 9-10 (critical); Missing 1 SCQA part = score 7-8 (high); SCQA content exists but lacks clear headers = score 4-5 (medium)",
+    "tier": "content",
+    "category": "structure",
+    "severity": "error",
+    "rationale": "The SCQA structure is the gold standard for architectural design documents, ensuring clear logic and defined objectives. Situation establishes context, Complication explains why change is needed, Question defines the core problem, and Answer provides the solution. Missing any part makes it difficult for readers to understand the necessity and rationale of the design.",
+    "examples": [
+      {
+        "violation": "Document only contains 'Background' and 'Solution' sections, missing Complication and Question parts entirely (no content addressing problems or questions)",
+        "fix": "Add 'Complication' section describing current pain points, and 'Question' section defining the core problem to solve"
+      },
+      {
+        "violation": "Document jumps directly from 'Background' to 'Solution' without explaining why this solution is needed (no discussion of current problems)",
+        "fix": "Add 'Complication' section between Background and Solution to describe current challenges and bottlenecks"
+      },
+      {
+        "violation": "Document has content covering all SCQA parts but lacks clear section headers (e.g., problems are mentioned but not in a dedicated 'Complication' section)",
+        "fix": "Add clear section headers to organize content into SCQA structure: Background (Situation), Current Challenges (Complication), Core Question (Question), Proposed Solution (Answer)"
+      }
+    ],
+    "metadata": {
+      "scope": "document",
+      "detection": {
+        "type": "structural",
+        "min_occurrences": 1,
+        "context_lines": 0,
+        "strategy": "Check for explicit headers first, then verify content coverage"
+      },
+      "deduplication": {
+        "enabled": false
+      },
+      "skip_patterns": [],
+      "check_for": {
+        "required_sections": [
+          "Situation",
+          "Complication",
+          "Question",
+          "Answer"
+        ],
+        "section_variations": {
+          "Situation": [
+            "Background",
+            "Current State",
+            "Context",
+            "Situation",
+            "Overview"
+          ],
+          "Complication": [
+            "Conflict",
+            "Challenge",
+            "Challenges",
+            "Problem Status",
+            "Complication",
+            "Issue",
+            "Issues",
+            "Pain Points",
+            "Current Problems"
+          ],
+          "Question": [
+            "Problem",
+            "Core Question",
+            "Question",
+            "Key Question",
+            "Problem Statement",
+            "Goals"
+          ],
+          "Answer": [
+            "Solution",
+            "Proposal",
+            "Answer",
+            "Answers",
+            "Design",
+            "Approach",
+            "Proposed Solution"
+          ]
+        }
+      },
+      "scoring": {
+        "missing_2_or_more_parts": "9-10",
+        "missing_1_part": "7-8",
+        "headers_unclear": "4-5"
+      },
+      "notes": "Check for presence of all four SCQA sections, considering common variations in section headings. Distinguish between missing content vs. missing headers."
+    },
+    "confidence": 0.95,
+    "enabled": true,
+    "created_at": "2025-12-30T18:14:34.465274",
+    "updated_at": "2026-01-04T16:30:00.000000",
+    "migration_note": "Migrated from v1 to v2 format. Added detection strategy and scoring guidelines."
+  },
+  {
+    "id": "situation-must-clear",
+    "name": "Situation Must Be Clear",
+    "description": "The Situation section must be concise and focused, clearly explaining the key background and objectives of the current system or business. Avoid lengthy or irrelevant background descriptions. Content should have clear objectives and preferably use data, simple diagrams, and other objective information rather than abstract adjectives.",
+    "tier": "content",
+    "category": "clarity",
+    "severity": "warning",
+    "rationale": "A clear and concise Situation section helps readers quickly understand the context and objectives, providing a solid foundation for understanding subsequent Complications and Questions. Overly long or unfocused background information wastes readers' time and obscures the key points.",
+    "examples": [
+      {
+        "violation": "Situation section contains 8 paragraphs and over 1000 words, describing detailed company history and unrelated product features",
+        "fix": "Reduce Situation to 3-4 paragraphs focusing only on: 1) Current system overview, 2) Business objectives, 3) Key constraints. Remove company history and unrelated product details"
+      },
+      {
+        "violation": "Situation describes 'the system is very complex and has many issues' without specifying objectives or using data",
+        "fix": "Replace abstract descriptions with: 1) Specific system purpose (e.g., 'handles 100K orders/day'), 2) Clear business objective (e.g., 'reduce checkout latency from 2s to 500ms'), 3) Current architecture diagram"
+      },
+      {
+        "violation": "Situation section lacks explicit objectives, only describes 'current e-commerce platform technical architecture'",
+        "fix": "Add objective statement such as: 'The platform aims to support 1M daily active users while maintaining 99.9% availability and sub-second response times'"
+      }
+    ],
+    "metadata": {
+      "scope": "section",
+      "detection": {
+        "type": "semantic",
+        "min_occurrences": 1,
+        "context_lines": 5
+      },
+      "deduplication": {
+        "enabled": false
+      },
+      "skip_patterns": [],
+      "quality_criteria": {
+        "max_paragraphs": 5,
+        "max_words": 500,
+        "requires_objectives": true,
+        "prefer_data_over_adjectives": true
+      },
+      "notes": "Situation section should be concise (<5 paragraphs), have clear objectives, and use data/diagrams rather than abstract adjectives."
+    },
+    "confidence": 0.85,
+    "enabled": true,
+    "created_at": "2025-12-30T18:14:34.465274",
+    "updated_at": "2026-01-04T13:50:28.609839",
+    "migration_note": "Migrated from v1 to v2 format"
+  },
+  {
+    "id": "complication-must-clear",
+    "name": "Complication Must Be Clear",
+    "description": "The Complication section must clearly explain the contradictions and bottlenecks between the current state and goals. It should avoid vague or abstract descriptions, establish clear connections with the Situation (background), and explain why the current solution is no longer applicable. Content should be focused and concise, highlighting the urgency of the problem.",
+    "tier": "content",
+    "category": "clarity",
+    "severity": "warning",
+    "rationale": "A clear Complication section helps readers understand why the design or change is necessary, avoiding the misconception that changes are arbitrary. By linking problems to background constraints and using concrete descriptions, readers can better appreciate the urgency and importance of the problem.",
+    "examples": [
+      {
+        "violation": "Complication only states 'the current system has performance issues and user experience is poor' without linking to Situation or providing specifics",
+        "fix": "Explain: 1) In Situation, we mentioned the goal of supporting 1M users, but current system can only handle 100K (link to background), 2) Specifically: API response time is 3s (vs. target 500ms), 3) Why current architecture cannot scale: monolithic design causes resource contention"
+      },
+      {
+        "violation": "Complication contains 10 paragraphs listing various small issues without clear focus or connection to overall objectives",
+        "fix": "Consolidate into 3-4 core complications: 1) Performance bottleneck (response time 3s blocking user growth goal), 2) Scalability limitation (current architecture cannot horizontally scale), 3) Cost issue (resources over-provisioned but underutilized). Remove minor issues unrelated to core objectives"
+      },
+      {
+        "violation": "Complication describes 'database is very slow and has many bottlenecks' without explaining why it's problematic now",
+        "fix": "Add context: 'In Situation we established the need to support real-time analytics. However, current database design uses single-instance MySQL which: 1) Cannot handle concurrent queries (current 500 QPS vs. required 5000 QPS), 2) Lacks read replicas causing query timeouts, 3) Does not support the horizontal scaling mentioned in our growth constraints'"
+      }
+    ],
+    "metadata": {
+      "scope": "section",
+      "detection": {
+        "type": "semantic",
+        "min_occurrences": 1,
+        "context_lines": 5
+      },
+      "deduplication": {
+        "enabled": false
+      },
+      "skip_patterns": [],
+      "quality_criteria": {
+        "max_paragraphs": 6,
+        "max_words": 600,
+        "requires_link_to_situation": true,
+        "avoid_vague_phrases": [
+          "system is slow",
+          "performance is bad",
+          "has many issues"
+        ]
+      },
+      "notes": "Complication should clearly link to Situation constraints, avoid vague descriptions, and explain why current solution fails."
+    },
+    "confidence": 0.85,
+    "enabled": true,
+    "created_at": "2025-12-30T18:14:34.465274",
+    "updated_at": "2026-01-04T13:50:28.609841",
+    "migration_note": "Migrated from v1 to v2 format"
+  },
+  {
+    "id": "question-must-relevent",
+    "name": "Question Must Be Relevant",
+    "description": "The Question section must be closely related to the Situation (background) and Complication, directly pointing to the core challenges to be solved. Avoid overly broad, vague, or unrelated questions. Questions should be specific enough to lead to concrete design goals and constraints, serving as a bridge between problems and solutions.",
+    "tier": "content",
+    "category": "clarity",
+    "severity": "warning",
+    "rationale": "A well-defined Question section ensures readers understand what specific problem needs to be solved, preventing the design from being too broad or missing the mark. Questions that are grounded in background and complications help maintain focus and guide the Answer section toward targeted solutions.",
+    "examples": [
+      {
+        "violation": "Question asks 'How do we improve system performance?' without referencing the specific latency issue mentioned in Complication or the user growth goal in Situation",
+        "fix": "Reframe as: 'How can we reduce API response time from 3s to 500ms (Complication) to support the target of 1M users (Situation) while staying within current infrastructure budget?'"
+      },
+      {
+        "violation": "Question section lists 5 unrelated questions: 'How to improve performance? How to reduce cost? How to improve security? How to add new features? How to improve developer experience?'",
+        "fix": "Identify the core challenge from Complication and consolidate into 1-2 focused questions. For example: 'How can we redesign the database architecture to handle 10x read traffic (main bottleneck from Complication) without proportionally increasing costs?'"
+      },
+      {
+        "violation": "Question asks 'What is the best architecture for microservices?' without connecting to any specific problem or constraint from previous sections",
+        "fix": "Ground the question in context: 'Given our current monolithic bottleneck (Complication) and need to independently scale the payment module (Situation), how should we decompose services while maintaining transaction consistency?'"
+      },
+      {
+        "violation": "Question is too broad: 'How do we build a scalable, reliable, and cost-effective system?'",
+        "fix": "Make it specific based on Complication: 'How can we design horizontal scaling for the API layer to handle peak traffic of 10K QPS (specific requirement) while ensuring sub-second response times?'"
+      }
+    ],
+    "metadata": {
+      "scope": "section",
+      "detection": {
+        "type": "semantic",
+        "min_occurrences": 1,
+        "context_lines": 3
+      },
+      "deduplication": {
+        "enabled": false
+      },
+      "skip_patterns": [],
+      "quality_criteria": {
+        "max_questions": 3,
+        "requires_link_to_complication": true,
+        "avoid_overly_broad": [
+          "how to improve",
+          "how to optimize everything",
+          "what is the best"
+        ]
+      },
+      "notes": "Questions must derive from Situation and Complication, be specific, and lead to concrete design goals. Prefer 1-2 focused questions over many broad ones."
+    },
+    "confidence": 0.85,
+    "enabled": true,
+    "created_at": "2025-12-30T18:14:34.465274",
+    "updated_at": "2026-01-04T13:50:28.609843",
+    "migration_note": "Migrated from v1 to v2 format"
+  }
+]

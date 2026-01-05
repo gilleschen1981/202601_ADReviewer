@@ -1,0 +1,702 @@
+[
+  {
+    "id": "code-block-language",
+    "name": "Code Block Language Specification",
+    "description": "Code blocks should specify programming language to enable syntax highlighting",
+    "tier": "foundation",
+    "category": "formatting",
+    "severity": "info",
+    "rationale": "Specifying language provides better reading experience and syntax highlighting",
+    "examples": [
+      {
+        "violation": "```\nfunction test() {}\n```",
+        "fix": "```javascript\nfunction test() {}\n```"
+      }
+    ],
+    "metadata": {
+      "scope": "document",
+      "detection": {
+        "type": "pattern_matching",
+        "min_occurrences": 1,
+        "context_lines": 0
+      },
+      "deduplication": {
+        "enabled": false
+      },
+      "skip_patterns": []
+    },
+    "enabled": true,
+    "created_at": "2025-12-30T00:00:00",
+    "updated_at": "2026-01-04T13:50:28.609702",
+    "migration_note": "Migrated from v1 to v2 format",
+    "scanner": {
+      "type": "pure",
+      "confidence": 1.0,
+      "description": "Regex match for code blocks without language",
+      "pattern": "```\\s*\\n"
+    }
+  },
+  {
+    "id": "consistent-capitalization",
+    "name": "Consistent Capitalization",
+    "description": "Ensure proper nouns and terms maintain consistent capitalization",
+    "tier": "foundation",
+    "category": "consistency",
+    "severity": "warning",
+    "rationale": "Inconsistent capitalization causes confusion and affects document professionalism",
+    "examples": [
+      {
+        "violation": "Mixing API and api",
+        "fix": "Consistently use API"
+      },
+      {
+        "violation": "Mixing REST and Rest",
+        "fix": "Consistently use REST"
+      }
+    ],
+    "metadata": {
+      "scope": "document",
+      "detection": {
+        "type": "pattern_matching",
+        "min_occurrences": 3,
+        "context_lines": 0
+      },
+      "deduplication": {
+        "enabled": true,
+        "group_by": "term",
+        "report": "summary"
+      },
+      "skip_patterns": [
+        "code_blocks",
+        "urls",
+        "file_paths"
+      ],
+      "notes": "Group similar capitalization issues by term and report summary instead of individual instances. Example: 'AIAgent/AI Agent used inconsistently 15 times'"
+    },
+    "enabled": true,
+    "created_at": "2025-12-30T00:00:00",
+    "updated_at": "2026-01-04T13:50:28.609707",
+    "migration_note": "Migrated from v1 to v2 format",
+    "scanner": {
+      "type": "hybrid",
+      "confidence": 0.7,
+      "description": "Find capitalization variations, LLM judges if should be consistent",
+      "pattern": "\\b([A-Z][a-z]+)\\b"
+    }
+  },
+  {
+    "id": "grammar-typo",
+    "name": "Grammar Typo",
+    "description": "Correct typos to improve readability and professionalism.",
+    "tier": "foundation",
+    "category": "grammar_spelling",
+    "severity": "info",
+    "rationale": "Correcting typos improves the credibility and professionalism of the document.",
+    "examples": [
+      {
+        "violation": "Including typos in the document.",
+        "fix": "Correcting all typos before publishing the document."
+      }
+    ],
+    "metadata": {
+      "scope": "document",
+      "detection": {
+        "type": "pattern_matching",
+        "min_occurrences": 1,
+        "context_lines": 0
+      },
+      "deduplication": {
+        "enabled": false
+      },
+      "skip_patterns": []
+    },
+    "sources": [
+      {
+        "page_id": "222729392",
+        "comment_content": "<p>Typo.</p>"
+      }
+    ],
+    "enabled": true,
+    "created_at": "2025-12-30T17:03:26.383450",
+    "updated_at": "2026-01-04T13:50:28.609710",
+    "migration_note": "Migrated from v1 to v2 format",
+    "scanner": {
+      "type": "hybrid",
+      "confidence": 0.5,
+      "description": "Grammar checker hints, LLM validates significance"
+    }
+  },
+  {
+    "id": "group-related-points",
+    "name": "Group Related Points into One Bullet",
+    "description": "Group related points into one bullet to improve document conciseness.",
+    "tier": "foundation",
+    "category": "consistency",
+    "severity": "info",
+    "rationale": "Concise documents improve readability and help team members quickly get information.",
+    "examples": [
+      {
+        "violation": "SUG: this is all about attributes - can be combined into one bullet.",
+        "fix": "Combine all points about attributes into one bullet."
+      }
+    ],
+    "metadata": {
+      "scope": "document",
+      "detection": {
+        "type": "pattern_matching",
+        "min_occurrences": 1,
+        "context_lines": 0
+      },
+      "deduplication": {
+        "enabled": false
+      },
+      "skip_patterns": []
+    },
+    "sources": [
+      {
+        "page_id": "110388822",
+        "comment_content": "<p>SUG: this is all about attributes - can be combined into one bullet.</p>"
+      }
+    ],
+    "enabled": true,
+    "created_at": "2025-12-30T17:03:26.383124",
+    "updated_at": "2026-01-04T13:50:28.609713",
+    "migration_note": "Migrated from v1 to v2 format",
+    "scanner": {
+      "type": "llm",
+      "confidence": 0.0,
+      "description": "Semantic relatedness judgment - LLM only"
+    }
+  },
+  {
+    "id": "header-formatting",
+    "name": "Header Formatting",
+    "description": "Use sub-chapter numbering for headers to maintain a consistent document structure.",
+    "tier": "foundation",
+    "category": "formatting",
+    "severity": "info",
+    "rationale": "Consistent formatting improves readability and navigation within the document.",
+    "examples": [
+      {
+        "violation": "Using inconsistent header numbering.",
+        "fix": "Using sub-chapter numbering for headers."
+      }
+    ],
+    "metadata": {
+      "scope": "document",
+      "detection": {
+        "type": "pattern_matching",
+        "min_occurrences": 1,
+        "context_lines": 0
+      },
+      "deduplication": {
+        "enabled": false
+      },
+      "skip_patterns": []
+    },
+    "sources": [
+      {
+        "page_id": "420783192",
+        "comment_content": "<p>Let's make this header as sub-chapter #2.1</p>"
+      },
+      {
+        "page_id": "420783192",
+        "comment_content": "<p>Let's make this header as sub-chapter #2.2</p>"
+      }
+    ],
+    "enabled": true,
+    "created_at": "2025-12-30T17:03:26.383408",
+    "updated_at": "2026-01-04T13:50:28.609715",
+    "migration_note": "Migrated from v1 to v2 format",
+    "scanner": {
+      "type": "pure",
+      "confidence": 0.95,
+      "description": "Parse header hierarchy and numbering",
+      "pattern": "^#+\\s+(.+)$"
+    }
+  },
+  {
+    "id": "link-validity",
+    "name": "Link Validity",
+    "description": "Check if links in the document are complete and valid",
+    "tier": "foundation",
+    "category": "consistency",
+    "severity": "error",
+    "rationale": "Invalid links prevent users from accessing related resources",
+    "examples": [
+      {
+        "violation": "[broken link]()",
+        "fix": "[valid link](https://example.com)"
+      }
+    ],
+    "metadata": {
+      "scope": "document",
+      "detection": {
+        "type": "pattern_matching",
+        "min_occurrences": 1,
+        "context_lines": 0
+      },
+      "deduplication": {
+        "enabled": false
+      },
+      "skip_patterns": []
+    },
+    "enabled": true,
+    "created_at": "2025-12-30T00:00:00",
+    "updated_at": "2026-01-04T13:50:28.609718",
+    "migration_note": "Migrated from v1 to v2 format",
+    "scanner": {
+      "type": "pure",
+      "confidence": 1.0,
+      "description": "Regex match for empty link URLs",
+      "pattern": "\\[([^\\]]+)\\]\\(\\s*\\)"
+    }
+  },
+  {
+    "id": "markdown-syntax",
+    "name": "Markdown Syntax Standard",
+    "description": "Ensure correct use of Markdown syntax format",
+    "tier": "foundation",
+    "category": "formatting",
+    "severity": "info",
+    "rationale": "Correct Markdown syntax improves document readability and rendering",
+    "examples": [
+      {
+        "violation": "##标题 (缺少空格)",
+        "fix": "## 标题"
+      },
+      {
+        "violation": "**粗体**(缺少空格)",
+        "fix": "**粗体**"
+      }
+    ],
+    "metadata": {
+      "scope": "document",
+      "detection": {
+        "type": "pattern_matching",
+        "min_occurrences": 1,
+        "context_lines": 0
+      },
+      "deduplication": {
+        "enabled": false
+      },
+      "skip_patterns": []
+    },
+    "enabled": true,
+    "created_at": "2025-12-30T00:00:00",
+    "updated_at": "2026-01-04T13:50:28.609722",
+    "migration_note": "Migrated from v1 to v2 format",
+    "scanner": {
+      "type": "pure",
+      "confidence": 1.0,
+      "description": "Regex match for Markdown syntax errors",
+      "pattern": "##[^\\s]|(?<!\\*)\\*\\*(?!\\*)"
+    }
+  },
+  {
+    "id": "number-questions",
+    "name": "Number Questions",
+    "description": "Questions in the document should be numbered.",
+    "tier": "foundation",
+    "category": "formatting",
+    "severity": "info",
+    "rationale": "Facilitates referencing and discussing questions.",
+    "examples": [
+      {
+        "violation": "Questions in the document are not numbered.",
+        "fix": "Add numbering to each question in the document."
+      }
+    ],
+    "metadata": {
+      "scope": "document",
+      "detection": {
+        "type": "pattern_matching",
+        "min_occurrences": 1,
+        "context_lines": 0
+      },
+      "deduplication": {
+        "enabled": false
+      },
+      "skip_patterns": []
+    },
+    "sources": [
+      {
+        "page_id": "262574268",
+        "comment_content": "<p>Please number questions</p>"
+      }
+    ],
+    "enabled": true,
+    "created_at": "2025-12-30T17:03:26.383703",
+    "updated_at": "2026-01-04T13:50:28.609724",
+    "migration_note": "Migrated from v1 to v2 format",
+    "scanner": {
+      "type": "pure",
+      "confidence": 0.9,
+      "description": "Regex match for questions without numbering",
+      "pattern": "^\\s*[?？]|[^0-9]\\s*\\?"
+    }
+  },
+  {
+    "id": "sentence-punctuation",
+    "name": "Sentence Punctuation",
+    "description": "Use correct punctuation at the end of sentences in paragraphs and narrative text. Sentences should end with appropriate punctuation marks (period, question mark, or exclamation mark). This rule applies to regular paragraph text but can be relaxed for list items and table cells where punctuation is often optional. IMPORTANT: Be aware that PDF layout may split a single sentence across multiple lines - always check if a line is part of a multi-line sentence before reporting missing punctuation. If a line ends with punctuation but the previous line seems incomplete, this is likely a wrapped sentence and should NOT be reported as an error.",
+    "tier": "foundation",
+    "category": "formatting",
+    "severity": "info",
+    "rationale": "Correct punctuation in paragraph text improves readability and professionalism. However, overly strict enforcement in lists and tables can create unnecessary friction without significantly improving clarity. Additionally, PDF rendering often wraps long sentences across multiple lines, so context is crucial to avoid false positives.",
+    "examples": [
+      {
+        "violation": "In paragraph: 'This is a complete sentence without ending punctuation'",
+        "fix": "This is a complete sentence without ending punctuation."
+      },
+      {
+        "violation": "In paragraph: 'The system handles user requests The database stores all data' (run-on)",
+        "fix": "The system handles user requests. The database stores all data."
+      },
+      {
+        "violation": "List with complete sentences missing punctuation:\n- The first item describes the API endpoint\n- The second item explains the authentication flow",
+        "fix": "List with complete sentences:\n- The first item describes the API endpoint.\n- The second item explains the authentication flow."
+      },
+      {
+        "violation": "ACCEPTABLE - Short list fragments:\n- API endpoint\n- Authentication method\n- Response format",
+        "fix": "No fix needed - these are short fragments in a list, punctuation is optional"
+      },
+      {
+        "violation": "ACCEPTABLE - Table cells:\n| Feature | Status |\n| Login | Completed |\n| Logout | In Progress |",
+        "fix": "No fix needed - table cells with short descriptions don't require punctuation"
+      },
+      {
+        "violation": "FALSE POSITIVE - Multi-line sentence in PDF:\n[Line 34] This AD aimed to investigate this and propose a solution with\n[Line 35] lowest investment.",
+        "fix": "No fix needed - this is a single sentence wrapped across two lines. Line 35 already has correct punctuation. Do NOT report Line 35 as missing punctuation, and do NOT report Line 34 unless it truly is a separate incomplete sentence."
+      }
+    ],
+    "metadata": {
+      "scope": "paragraph",
+      "detection": {
+        "type": "context_aware",
+        "min_occurrences": 1,
+        "context_lines": 2
+      },
+      "deduplication": {
+        "enabled": false
+      },
+      "skip_patterns": [
+        "list_items",
+        "table_cells",
+        "multi_line_sentences"
+      ],
+      "notes": "CRITICAL: Check previous line to detect PDF wrapped sentences. If previous line ends without punctuation (e.g., ends with 'with', 'for', 'of') and current line has punctuation, this is likely a wrapped sentence - DO NOT report as missing punctuation."
+    },
+    "sources": [
+      {
+        "page_id": "110388822",
+        "comment_content": "<p>Nitpicking (please don't ban me): dots are missing in the end of the sentences. </p>"
+      }
+    ],
+    "confidence": 0.9,
+    "enabled": true,
+    "created_at": "2025-12-30T00:00:00",
+    "updated_at": "2026-01-04T13:50:28.609726",
+    "migration_note": "Migrated from v1 to v2 format",
+    "scanner": {
+      "type": "pure",
+      "confidence": 0.85,
+      "description": "Check sentence-ending punctuation (with multi-line awareness)",
+      "pattern": "[^.!?]\\s*$"
+    }
+  },
+  {
+    "id": "spelling-errors",
+    "name": "Spelling Errors",
+    "description": "Check for spelling and typing errors in the document",
+    "tier": "foundation",
+    "category": "grammar_spelling",
+    "severity": "warning",
+    "rationale": "Spelling errors affect document professionalism and readability",
+    "examples": [
+      {
+        "violation": "teh system",
+        "fix": "the system"
+      },
+      {
+        "violation": "recieve",
+        "fix": "receive"
+      }
+    ],
+    "metadata": {
+      "scope": "document",
+      "detection": {
+        "type": "pattern_matching",
+        "min_occurrences": 1,
+        "context_lines": 0
+      },
+      "deduplication": {
+        "enabled": false
+      },
+      "skip_patterns": []
+    },
+    "enabled": true,
+    "created_at": "2025-12-30T00:00:00",
+    "updated_at": "2026-01-04T13:50:28.609728",
+    "migration_note": "Migrated from v1 to v2 format",
+    "scanner": {
+      "type": "pure",
+      "confidence": 0.95,
+      "description": "Dictionary-based spell check"
+    }
+  },
+  {
+    "id": "split-complex-columns",
+    "name": "Split Complex Columns into Sub-columns for Comparison",
+    "description": "Split complex table columns into sub-columns for easier comparison of different options.",
+    "tier": "foundation",
+    "category": "formatting",
+    "severity": "info",
+    "rationale": "Clear table structure improves information readability and comparability, facilitating decision-making.",
+    "examples": [
+      {
+        "violation": "May I suggest to split this into subcolumns - makes it easier to compare.",
+        "fix": "Split table columns into sub-columns, for example, splitting a column containing multiple attributes into multiple independent columns."
+      }
+    ],
+    "metadata": {
+      "scope": "document",
+      "detection": {
+        "type": "pattern_matching",
+        "min_occurrences": 1,
+        "context_lines": 0
+      },
+      "deduplication": {
+        "enabled": false
+      },
+      "skip_patterns": []
+    },
+    "sources": [
+      {
+        "page_id": "110388822",
+        "comment_content": "<p>May I suggest to split this into subcolumns - makes it easier to compare.</p>"
+      }
+    ],
+    "enabled": true,
+    "created_at": "2025-12-30T17:03:26.383089",
+    "updated_at": "2026-01-04T13:50:28.609730",
+    "migration_note": "Migrated from v1 to v2 format",
+    "scanner": {
+      "type": "llm",
+      "confidence": 0.0,
+      "description": "Table structure analysis - requires understanding of data relationships - LLM only"
+    }
+  },
+  {
+    "id": "typo-correction",
+    "name": "Correct Typographical Errors",
+    "description": "Ensure all text, especially in diagrams and code examples, is free of typos.",
+    "tier": "foundation",
+    "category": "grammar_spelling",
+    "severity": "warning",
+    "rationale": "Typos can lead to confusion and misinterpretation of the document's content.",
+    "examples": [
+      {
+        "violation": "The picture should be region 1 and 2 i assume",
+        "fix": "The picture should be region 1 and 2, I assume."
+      },
+      {
+        "violation": "文档中出现拼写错误。",
+        "fix": "更正拼写错误。"
+      }
+    ],
+    "metadata": {
+      "scope": "document",
+      "detection": {
+        "type": "pattern_matching",
+        "min_occurrences": 1,
+        "context_lines": 0
+      },
+      "deduplication": {
+        "enabled": false
+      },
+      "skip_patterns": []
+    },
+    "sources": [
+      {
+        "page_id": "222729392",
+        "comment_content": "<p>Typo in the picture, should be region 1 and 2 i assume</p>"
+      },
+      {
+        "page_id": "246453429",
+        "comment_content": "<p>Typo → &quot;Blob&quot;</p>"
+      },
+      {
+        "page_id": "246453429",
+        "comment_content": "<p>typo → &quot;can&quot;?</p>"
+      },
+      {
+        "page_id": "135883322",
+        "comment_content": "<p>funny typo <ac:emoticon ac:name=\"laugh\" /></p>"
+      },
+      {
+        "page_id": "135883322",
+        "comment_content": "<p>typo <ac:emoticon ac:name=\"wink\" /></p>"
+      },
+      {
+        "page_id": "135883322",
+        "comment_content": "<p>same typo <ac:emoticon ac:name=\"smile\" /></p>"
+      },
+      {
+        "page_id": "135883322",
+        "comment_content": "<p>doesn't</p>"
+      },
+      {
+        "page_id": "94248545",
+        "comment_content": "<p>Typo.</p>"
+      },
+      {
+        "page_id": "217090527",
+        "comment_content": "<p>volume</p>"
+      },
+      {
+        "page_id": "217090527",
+        "comment_content": "<p>rudimentary syntax</p>"
+      }
+    ],
+    "enabled": true,
+    "created_at": "2025-12-30T17:03:26.383461",
+    "updated_at": "2026-01-04T13:50:28.609733",
+    "migration_note": "Migrated from v1 to v2 format",
+    "scanner": {
+      "type": "pure",
+      "confidence": 0.95,
+      "description": "Dictionary-based spell/typo check"
+    }
+  },
+  {
+    "id": "define-coordinate-system-references",
+    "name": "Define Coordinate System References",
+    "description": "Clearly define the reference points and coordinate system definitions used for data representation, providing concrete examples for different scenarios.",
+    "tier": "foundation",
+    "category": "consistency",
+    "severity": "info",
+    "rationale": "Consistent coordinate system definitions are essential for accurate data interpretation and interoperability between different systems. Clear references and examples reduce ambiguity and ensure consistent usage.",
+    "examples": [
+      {
+        "violation": "Using ambiguous or undefined coordinate system references.",
+        "fix": "Provide clear definitions and examples of coordinate system references for different data types and scenarios."
+      }
+    ],
+    "metadata": {
+      "scope": "document",
+      "detection": {
+        "type": "pattern_matching",
+        "min_occurrences": 1,
+        "context_lines": 0
+      },
+      "deduplication": {
+        "enabled": false
+      },
+      "skip_patterns": []
+    },
+    "sources": [
+      {
+        "page_id": "262150797",
+        "comment_content": "<p style=\"\">feature points in patient coord system</p><p style=\"\">VS</p><p style=\"\">feature points in child geometries</p><p style=\"\"><br /></p><p style=\"\">Better example: f.ex. TiBase or Implant Screw (multiple feature points)</p>"
+      }
+    ],
+    "confidence": 0.7,
+    "enabled": true,
+    "created_at": "2025-12-30T18:14:34.465708",
+    "updated_at": "2026-01-04T13:50:28.610890",
+    "migration_note": "Migrated from v1 to v2 format",
+    "scanner": {
+      "type": "llm",
+      "confidence": 0.0,
+      "description": "Semantic completeness check - requires understanding domain context - LLM only"
+    }
+  },
+  {
+    "id": "use-dns-domains-consistently",
+    "name": "一致地使用 DNS 域名",
+    "description": "在文档和代码中使用一致的 DNS 域名，避免与内部术语混淆。",
+    "tier": "foundation",
+    "category": "consistency",
+    "severity": "info",
+    "rationale": "一致的 DNS 域名可以避免与内部术语混淆，提高可读性。",
+    "examples": [
+      {
+        "violation": "在文档中使用内部域名，容易与 DNS 域名混淆。",
+        "fix": "使用 DNS 域名，例如 dscore.com。"
+      }
+    ],
+    "metadata": {
+      "scope": "document",
+      "detection": {
+        "type": "pattern_matching",
+        "min_occurrences": 1,
+        "context_lines": 0
+      },
+      "deduplication": {
+        "enabled": false
+      },
+      "skip_patterns": []
+    },
+    "sources": [
+      {
+        "page_id": "93914349",
+        "comment_content": "<p>Better to use DNS domain here to avoid confusion with our internal domain/subdomain terminology <ac:emoticon ac:name=\"smile\" />. Maybe also add an example like dscore.com.</p>"
+      }
+    ],
+    "confidence": 0.5,
+    "enabled": true,
+    "created_at": "2025-12-30T18:14:34.466184",
+    "updated_at": "2026-01-04T13:50:28.610895",
+    "migration_note": "Migrated from v1 to v2 format",
+    "scanner": {
+      "type": "hybrid",
+      "confidence": 0.7,
+      "description": "Find DNS domain patterns, LLM judges consistency across document",
+      "pattern": "\\b[a-z0-9-]+\\.[a-z]{2,}\\b"
+    }
+  },
+  {
+    "id": "service-group-naming-reflect-service",
+    "name": "服务分组命名应反映服务内容",
+    "description": "服务分组的名称应该清晰地反映该组包含的服务类型或功能。这有助于提高可发现性，并避免团队根据团队名称而不是服务内容对代码进行分组。",
+    "tier": "foundation",
+    "category": "consistency",
+    "severity": "warning",
+    "rationale": "评论指出，根据团队名称而不是服务内容对服务进行分组会导致混乱和不一致。服务分组命名应清晰反映服务内容，避免使用团队名称。",
+    "examples": [
+      {
+        "violation": "使用团队名称（例如“pe”）作为服务分组名称，而该分组包含与订阅相关的服务",
+        "fix": "使用反映服务内容的分组名称（例如“subscription”）"
+      }
+    ],
+    "metadata": {
+      "scope": "document",
+      "detection": {
+        "type": "pattern_matching",
+        "min_occurrences": 1,
+        "context_lines": 0
+      },
+      "deduplication": {
+        "enabled": false
+      },
+      "skip_patterns": []
+    },
+    "sources": [
+      {
+        "page_id": "316772748",
+        "comment_content": "<p>I would add here the group name should represent the services under that group do. <br /><br />We cannot have a group called &quot;pe&quot; (which is a team name) to host services that are related to subscription. In that case the group should be &quot;subscription&quot;<br /><br />We currently have cases where teams group code based on team name, and I want to make sure that we don't encourage this.</p>"
+      }
+    ],
+    "confidence": 0.8,
+    "enabled": true,
+    "created_at": "2025-12-30T18:14:34.467032",
+    "updated_at": "2026-01-04T13:50:28.610898",
+    "migration_note": "Migrated from v1 to v2 format",
+    "scanner": {
+      "type": "llm",
+      "confidence": 0.0,
+      "description": "Naming quality judgment - requires understanding of service semantics - LLM only"
+    }
+  }
+]

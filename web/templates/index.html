@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ADReviewer - PDF审核查看器</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+    <link rel="stylesheet" href="/static/css/style.css?v=5">
+</head>
+<body class="bg-gray-50">
+    <div class="min-h-screen flex flex-col">
+        <!-- Header -->
+        <header class="bg-blue-600 text-white shadow-lg">
+            <div class="container mx-auto px-6 py-4">
+                <h1 class="text-2xl font-bold">ADReviewer - PDF文档审核查看器</h1>
+                <p class="text-blue-100 text-sm mt-1">使用AI技术审核PDF文档，高亮显示问题区域</p>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <div class="flex-1 container mx-auto px-6 py-8">
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                <!-- Left Panel: Upload & Reviews List -->
+                <div class="lg:col-span-1 space-y-6">
+                    <!-- Upload Section -->
+                    <div class="bg-white rounded-lg shadow-md p-6">
+                        <h2 class="text-lg font-semibold mb-4 flex items-center">
+                            <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12" />
+                            </svg>
+                            上传PDF文档
+                        </h2>
+                        <div id="uploadArea" class="border-2 border-dashed border-gray-300 rounded-lg p-8 text-center hover:border-blue-500 transition cursor-pointer">
+                            <svg class="mx-auto h-12 w-12 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+                            </svg>
+                            <p class="mt-2 text-sm text-gray-600">点击或拖拽PDF文件到此处</p>
+                            <input type="file" id="fileInput" accept=".pdf" class="hidden">
+                        </div>
+                        <div id="uploadStatus" class="mt-4 hidden">
+                            <div class="bg-blue-50 border border-blue-200 rounded-lg p-3">
+                                <div class="flex items-center">
+                                    <div class="spinner mr-3"></div>
+                                    <span class="text-sm text-blue-700">正在审核中...</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Reviews List -->
+                    <div class="bg-white rounded-lg shadow-md p-6">
+                        <h2 class="text-lg font-semibold mb-4 flex items-center">
+                            <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+                            </svg>
+                            历史审核记录
+                        </h2>
+                        <div id="reviewsList" class="space-y-2 max-h-96 overflow-y-auto">
+                            <!-- 动态加载 -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Panel: PDF Viewer & Issues -->
+                <div class="lg:col-span-2">
+                    <div class="bg-white rounded-lg shadow-md p-6">
+                        <div id="emptyState" class="text-center py-16">
+                            <svg class="mx-auto h-24 w-24 text-gray-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+                            </svg>
+                            <h3 class="mt-4 text-lg font-medium text-gray-900">暂无审核记录</h3>
+                            <p class="mt-2 text-sm text-gray-500">上传PDF文件开始审核，或选择历史记录查看</p>
+                        </div>
+
+                        <div id="reviewContent" class="hidden">
+                            <!-- Header -->
+                            <div class="border-b pb-4 mb-4">
+                                <h2 id="pdfTitle" class="text-xl font-semibold text-gray-900"></h2>
+                                <div class="flex items-center gap-4 mt-2 text-sm text-gray-600">
+                                    <span id="reviewDate"></span>
+                                    <span id="pageCount"></span>
+                                    <span id="issueCount" class="font-semibold"></span>
+                                </div>
+                            </div>
+
+                            <div class="grid grid-cols-1 xl:grid-cols-3 gap-6">
+                                <!-- PDF Canvas -->
+                                <div class="xl:col-span-2">
+                                    <div class="border rounded-lg p-4 bg-gray-50">
+                                        <!-- Page Navigation & Zoom Controls -->
+                                        <div class="flex justify-between items-center mb-4">
+                                            <button id="prevPage" class="px-3 py-1 bg-white border rounded hover:bg-gray-50 disabled:opacity-50">
+                                                上一页
+                                            </button>
+                                            <div class="flex items-center gap-4">
+                                                <span class="text-sm text-gray-600">
+                                                    第 <span id="currentPage">1</span> / <span id="totalPages">1</span> 页
+                                                </span>
+                                                <div class="flex items-center gap-2">
+                                                    <button id="zoomOut" class="px-2 py-1 bg-white border rounded hover:bg-gray-50 text-sm">
+                                                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM13 10H7"/>
+                                                        </svg>
+                                                    </button>
+                                                    <span id="zoomLevel" class="text-sm text-gray-600 w-12 text-center">100%</span>
+                                                    <button id="zoomIn" class="px-2 py-1 bg-white border rounded hover:bg-gray-50 text-sm">
+                                                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 7v6m3-3H7"/>
+                                                        </svg>
+                                                    </button>
+                                                </div>
+                                            </div>
+                                            <button id="nextPage" class="px-3 py-1 bg-white border rounded hover:bg-gray-50 disabled:opacity-50">
+                                                下一页
+                                            </button>
+                                        </div>
+
+                                        <!-- PDF Container -->
+                                        <div id="pdfContainer" class="relative bg-white shadow-inner overflow-auto" style="max-height: 900px;">
+                                            <div style="position: relative;">
+                                                <canvas id="pdfCanvas"></canvas>
+                                                <svg id="highlightLayer" style="position: absolute; top: 0; left: 0;"></svg>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Issues Sidebar -->
+                                <div class="xl:col-span-1">
+                                    <div class="bg-gray-50 rounded-lg p-4 sticky top-4" style="max-height: 800px; overflow-y: auto;">
+                                        <h3 class="font-semibold mb-3">问题列表</h3>
+                                        <div id="issuesList" class="space-y-3">
+                                            <!-- 动态加载 -->
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <footer class="bg-white border-t mt-auto">
+            <div class="container mx-auto px-6 py-4 text-center text-sm text-gray-600">
+                ADReviewer © 2025 - Powered by Gemini AI
+            </div>
+        </footer>
+    </div>
+
+    <!-- Tooltip Container -->
+    <div id="customTooltip" class="custom-tooltip"></div>
+
+    <script src="/static/js/pdf-viewer.js?v=6"></script>
+</body>
+</html>

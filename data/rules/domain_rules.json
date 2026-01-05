@@ -1,0 +1,401 @@
+[
+  {
+    "id": "clarify-pms-integration-strategy",
+    "name": "Clarify PMS Integration Strategy",
+    "description": "Define a clear strategy for integrating with PMS/PACS systems, considering both technical aspects and business negotiations, and providing guidance for business counterparts during partner negotiations.",
+    "tier": "domain",
+    "category": "business",
+    "severity": "info",
+    "rationale": "A well-defined integration strategy ensures smooth interoperability with external systems and aligns technical implementation with business objectives.",
+    "examples": [
+      {
+        "violation": "Focusing solely on technical integration aspects without considering business implications.",
+        "fix": "Develop a comprehensive integration strategy that addresses both technical and business considerations."
+      }
+    ],
+    "metadata": {
+      "scope": "document",
+      "detection": {
+        "type": "pattern_matching",
+        "min_occurrences": 1,
+        "context_lines": 0
+      },
+      "deduplication": {
+        "enabled": false
+      },
+      "skip_patterns": [],
+      "context_validation": {
+        "required_domain_keywords": [
+          "PMS",
+          "PACS",
+          "Practice Management",
+          "medical imaging",
+          "patient management",
+          "healthcare",
+          "clinical",
+          "dental practice",
+          "patient records",
+          "radiology"
+        ],
+        "context_description": "This rule ONLY applies to documents about medical/dental practice management systems or medical imaging systems. Do NOT apply to documents about general software infrastructure, cloud services, or non-medical domains."
+      }
+    },
+    "sources": [
+      {
+        "page_id": "193269962",
+        "comment_content": "<p>This topics is not only a technical topic, the other part is business negotiation. What guidance do we provide to our counterpart in business when they negotiate with partners? I understand why we prefer passive mode, how do DS as a whole work toward more passive mode integration?</p>"
+      }
+    ],
+    "confidence": 0.7,
+    "enabled": true,
+    "created_at": "2025-12-30T18:14:34.465715",
+    "updated_at": "2026-01-04T13:50:28.610932",
+    "migration_note": "Migrated from v1 to v2 format"
+  },
+  {
+    "id": "establish-clear-business-needs",
+    "name": "Establish Clear Business Needs and Justifications",
+    "description": "Every architectural decision and technical effort should be driven by a clearly defined business need or a quantifiable benefit. This ensures that resources are allocated effectively and that the architecture aligns with business goals.",
+    "tier": "domain",
+    "category": "business",
+    "severity": "warning",
+    "rationale": "Comments 8, 17, and 24 emphasize the importance of identifying business needs and quantifying the benefits of architectural changes. This ensures that efforts are prioritized based on their impact on the business and that resources are not wasted on unnecessary or low-value activities.",
+    "examples": [
+      {
+        "violation": "Implementing a new technology without a clear understanding of its business value.",
+        "fix": "Develop a business case that outlines the problem being solved, the proposed solution, and the expected benefits."
+      },
+      {
+        "violation": "Prioritizing technical improvements without considering their impact on business outcomes.",
+        "fix": "Align technical priorities with business priorities and focus on initiatives that deliver the greatest value."
+      }
+    ],
+    "metadata": {
+      "scope": "document",
+      "detection": {
+        "type": "pattern_matching",
+        "min_occurrences": 1,
+        "context_lines": 0
+      },
+      "deduplication": {
+        "enabled": false
+      },
+      "skip_patterns": []
+    },
+    "sources": [
+      {
+        "page_id": "397882526",
+        "comment_content": "<p>We should find a few good businees NEEDs which can take advantage of serverless and realize the benefits. Focus on those first in execution. I think it's easier to get initial traction for people to understand and get experience.</p>"
+      },
+      {
+        "page_id": "398367223",
+        "comment_content": "<p>there must be a NEED associated with this AD. If there is no business need, a technical one should be created</p>"
+      },
+      {
+        "page_id": "398367223",
+        "comment_content": "<p>The effort is not small.  Description of opportunity cost here is clear, but not strong enough to get all teams to treat this as high priority.  Are there business NEEDs that require this to be done, or production issues that can be prevented if this is done?</p>"
+      }
+    ],
+    "confidence": 0.8,
+    "enabled": true,
+    "created_at": "2025-12-30T18:14:34.466296",
+    "updated_at": "2026-01-04T13:50:28.610935",
+    "migration_note": "Migrated from v1 to v2 format"
+  },
+  {
+    "id": "check-business-requirements-for-third-party-connections",
+    "name": "检查第三方连接的业务需求",
+    "description": "在允许第三方连接之前，与业务部门核实是否需要通知他们。",
+    "tier": "domain",
+    "category": "business",
+    "severity": "warning",
+    "rationale": "评论指出需要与业务部门核实是否需要通知第三方连接，这表明需要考虑业务需求。",
+    "examples": [
+      {
+        "violation": "在没有与业务部门核实的情况下允许第三方连接。",
+        "fix": "在允许第三方连接之前，与业务部门核实是否需要通知他们。"
+      }
+    ],
+    "metadata": {
+      "scope": "document",
+      "detection": {
+        "type": "pattern_matching",
+        "min_occurrences": 1,
+        "context_lines": 0
+      },
+      "deduplication": {
+        "enabled": false
+      },
+      "skip_patterns": []
+    },
+    "sources": [
+      {
+        "page_id": "290745374",
+        "comment_content": "<p>need to check with business should we notify 3rd party's connection.</p>"
+      }
+    ],
+    "confidence": 0.5,
+    "enabled": true,
+    "created_at": "2025-12-30T18:14:34.466600",
+    "updated_at": "2026-01-04T13:50:28.610937",
+    "migration_note": "Migrated from v1 to v2 format"
+  },
+  {
+    "id": "validate-assumptions-and-requirements-with-business",
+    "name": "Validate Assumptions and Requirements with Business Stakeholders",
+    "description": "Ensure that technical assumptions and requirements align with business needs and goals.",
+    "tier": "domain",
+    "category": "business",
+    "severity": "warning",
+    "rationale": "Technical decisions should be driven by business requirements. Validating assumptions ensures that the implemented solution meets the intended business objectives and avoids unnecessary complexity or misaligned features.",
+    "examples": [
+      {
+        "violation": "Implementing a cross-region account switching feature without confirming the actual need with business stakeholders.",
+        "fix": "Before implementing the feature, verify the number of users who require cross-region account switching and the potential business benefits."
+      }
+    ],
+    "metadata": {
+      "scope": "document",
+      "detection": {
+        "type": "pattern_matching",
+        "min_occurrences": 1,
+        "context_lines": 0
+      },
+      "deduplication": {
+        "enabled": false
+      },
+      "skip_patterns": []
+    },
+    "sources": [
+      {
+        "page_id": "269555407",
+        "comment_content": "<p>are these assumptions or requirements aligned with business?</p>"
+      },
+      {
+        "page_id": "269555407",
+        "comment_content": "<p>Is &quot;internationally&quot; important here? A couple questions: 1. The complication is there for a DSO in one country, right?  E.g. Pacific Dental. 2. How many DSOs we want to target as potential customers which have customers in multiple countries? Is it more popular in Europe?</p>"
+      },
+      {
+        "page_id": "269555407",
+        "comment_content": "<p>The user journey is still not clear to me. Why exactly do users need access to multiple accounts? What tasks do they need to fulfill there and why can it not be handled in the DSO app?</p>"
+      },
+      {
+        "page_id": "269555407",
+        "comment_content": "<p>check with som and business whether the cross-region is real requirement?</p>"
+      },
+      {
+        "page_id": "269555407",
+        "comment_content": "<p>Was this limitation agreed with SoM/PM? Never heard about this.<br />What about the User who is Owner on one account, and non-owner in another? Should we allow to create a new account, or not?</p>"
+      }
+    ],
+    "confidence": 0.8,
+    "enabled": true,
+    "created_at": "2025-12-30T18:14:34.466641",
+    "updated_at": "2026-01-04T13:50:28.610939",
+    "migration_note": "Migrated from v1 to v2 format"
+  },
+  {
+    "id": "consider-impact-on-existing-flows-and-integrations",
+    "name": "Consider Impact on Existing Flows and Integrations",
+    "description": "Evaluate the impact of new features or changes on existing workflows and integrations.",
+    "tier": "domain",
+    "category": "business",
+    "severity": "warning",
+    "rationale": "Changes to core systems can have unintended consequences on existing workflows and integrations. Thoroughly evaluating the impact ensures a smooth transition and avoids breaking existing functionality.",
+    "examples": [
+      {
+        "violation": "Introducing a new authentication flow that breaks existing ROPC endpoints used by external apps.",
+        "fix": "Identify all apps using the ROPC endpoint and ensure they can migrate to the new authentication flow or provide an alternative solution."
+      }
+    ],
+    "metadata": {
+      "scope": "document",
+      "detection": {
+        "type": "pattern_matching",
+        "min_occurrences": 1,
+        "context_lines": 0
+      },
+      "deduplication": {
+        "enabled": false
+      },
+      "skip_patterns": []
+    },
+    "sources": [
+      {
+        "page_id": "269555407",
+        "comment_content": "<p>main challenge i see here is that is only thinkking on DS Core app?</p><p>The DS Core app can have this logic to , after login, select the account</p><p>but what about other apps? will all apps need to have this logic to select the account?</p>"
+      },
+      {
+        "page_id": "269555407",
+        "comment_content": "<p>Some general question on flows that need to be thought:</p><h3><strong>ROPC</strong></h3><p>many external apps / connectors still rely on login ROPC endpoint.<br />I am not sure if all the apps/devices that currently login via ROPC can simply adopt the SSO app?</p><p>E.g: Maybe some devices are probably more limited? If there is a limitation on devices to use the ROPC endpoint, how will the devices get a token for a specific account ?<br /><strong>This might be a big blocker for the implementation of the AD as it will </strong><strong> break the behaviour of the current ROPC  endpoint that is used by many applications.</strong></p><p>To proceed we must make sure we are aware of <strong>all</strong> apps/devices/connectors that use the ROPC endpoint and to make sure they either move to the SSO app or an alternative to select the account is needed.</p><h3><strong>SSO  app and integration in main DSCore App</strong></h3><p>To implement this, all apps,<strong> including the main DSCore  should start using the SSO app.</strong><br /><strong>This was actually decided already in a past AD: </strong><a href=\"https://wiki.dentsplysirona.com/display/LIGAL/Refresh+for+SSO+of+DS+Core+Ecosystem\">https://wiki.dentsplysirona.com/display/LIGAL/Refresh+for+SSO+of+DS+Core+Ecosystem</a> <br /><strong><br />3 POCs were done</strong> of the main DSCore App integrating the SSO app in different ways, <strong>but due to changes required in the UI/UX of the main landing page of DSCore the change was never concluded.<br /></strong><br /><strong>As a pre requisite of this AD, we first should conclude the previous AD. </strong>This is required due to all the new extra logic we will need to put on the SSO app that then should be simply used by the DSCore app.</p><p><strong>This will require changes to the login page which will require timely input from the UI/UX team.</strong></p><h3><strong>Refresh</strong> </h3><p>given a refresh token, we need to be able to get an access token for same account<br />we need to see if we can add a field to the refresh token so that on refresh we can parse the refresh token and get a new access token for a specifc account (small PoC needed?).</p><h3><strong>SSO login between multiple apps</strong></h3><p><br />User logs in on app A and selects account X</p><p>Then user opens app B<br />App B needs to get a token for account X in a “transparent” way ( without having to prompt the user again which acconut wants to use?)<br />how will app B get an access token for the chosen account X ?<br />App B does not know which account was chosen<br /><br /></p><p>Possibility:</p><ul style=\"list-style-type: square;\"><li><strong>SSO app stores the chosen account in a cookie </strong>so while user is logged in SSO app all subsequent loggins from other apps will use the same account ID</li><li>cookie with account X is returned to app B, either in a new query parameter of the redirect URI or on a existing one to then allow app B to request access token for account X </li></ul><p>But would be good to get confirmation of this flow in the AD</p><h2><strong>Deletion Flows</strong></h2><p><strong>User deletion</strong><br />At the moment , if a owner remove a user from an account, the user gets deleted.<br />However, if a user now potentially belongs to multiple accounts, then we cannot simply delete a user when removing it from an account, so the whole “delete user when removing it from a practice account” flow needs to be rethought.</p><p><strong>Account Deletion</strong><br />at the moment , when an account is deleted, we delete all users that belong to that account.<br />however, if a user now portantially belong to multiple acconuts, then we cannot simply delete the uers when deleting the acconut. So the whole deletion of users when deleting an accout needs to be rethought</p><p><br /><strong>Owner editing user info</strong><br />Owner of an account can change personal data of a user (names, etc)<br />if a user now can belongn to multiple accounts, multiple owners will be able to change the info.<br />so one owner will change the name of a user which will be seen  by the owner of another account<br />This is probably OK but might also be weird</p><p><br /></p><p><br /></p><p><br /></p>"
+      },
+      {
+        "page_id": "269555407",
+        "comment_content": "<p>i'm afraid the issue goes deeper. you can not easily roll this out to all apps in the same time. this means there need to be a transition plan. good thing is, that users at the moment can only have one account.</p><p>in addition it needs to be checked if there are any code functions that are based on the fact that there is only one account for a user. </p>"
+      },
+      {
+        "page_id": "269555407",
+        "comment_content": "<p>For DI-SW there actually is no workflow where a login page should pop up. This might also be the case for several other internal web app that are supposed to be opened only via DS Core.</p>"
+      },
+      {
+        "page_id": "269555407",
+        "comment_content": "<p><strong>questions:</strong></p><ul style=\"list-style-type: square;\"><li>user removed from account (without user being deleted becuase users belongs to multiple accounts)<ul style=\"list-style-type: square;\"><li>do we need to notifiy other services with some new notification ? </li></ul></li></ul><p><br /></p><p><strong style=\"text-align: left;\">Owner editing user info -</strong> to avoid multiple owners changing one user info, only own user should change its own profile <ac:link><ri:user ri:userkey=\"8a770ce477aac4fa017816b548f400a9\" /></ac:link> <ac:link><ri:user ri:userkey=\"55df0b0b5f1585ff015f53fcc06f49d7\" /></ac:link> </p><p><strong>MFA enforcing - </strong>change needed to make sure user cant change MFA state if at least one of its accounts enforces MFA</p><p><strong>API keys</strong> - no problem expected, they are already tied to an account and user. </p><p><br /></p><p><strong>other changes in user flows from UM </strong></p><ul style=\"list-style-type: square;\"><li>allow user to create new account</li><li>allow user to invite other users with same account, etc etc</li><li>..? </li></ul><p><strong>External apps / flows</strong></p><ul style=\"list-style-type: square;\"><li>any impact on external apps / connectors/ etc that may not use SSO app or may not be able to select account?</li></ul><p><br /></p><p><strong>Integrations</strong></p><ul style=\"list-style-type: square;\"><li>Some integration currently integrate based on user and assume one account only (e.g. <strong>suresmile</strong>) </li><li>maybe there are other integrations ?</li></ul><p><br /></p>"
+      }
+    ],
+    "confidence": 0.8,
+    "enabled": true,
+    "created_at": "2025-12-30T18:14:34.466672",
+    "updated_at": "2026-01-04T13:50:28.610942",
+    "migration_note": "Migrated from v1 to v2 format"
+  },
+  {
+    "id": "consider-regional-variations",
+    "name": "Consider Regional Variations and Compliance",
+    "description": "When designing global systems, consider regional variations in legal requirements, user experience preferences, and infrastructure constraints. Ensure that the system can be adapted to meet the specific needs of each region.",
+    "tier": "domain",
+    "category": "business",
+    "severity": "warning",
+    "rationale": "Comments 4, 6, 57, and 59 raise concerns about regional differences and compliance requirements. Ignoring these variations can lead to legal issues and a poor user experience.",
+    "examples": [
+      {
+        "violation": "Developing a global system with a single EULA that does not account for regional legal differences.",
+        "fix": "Consult with legal experts to create region-specific EULAs that comply with local laws and regulations."
+      }
+    ],
+    "metadata": {
+      "scope": "document",
+      "detection": {
+        "type": "pattern_matching",
+        "min_occurrences": 1,
+        "context_lines": 0
+      },
+      "deduplication": {
+        "enabled": false
+      },
+      "skip_patterns": []
+    },
+    "sources": [
+      {
+        "page_id": "106840685",
+        "comment_content": "<p>Should get input from legal and UX. IMO, one global EULA might not be possible.</p>"
+      },
+      {
+        "page_id": "106840685",
+        "comment_content": "<p>What is a scenario where a user would be required to do that? Why does a canadian user not always use the canadian cluster?</p>"
+      },
+      {
+        "page_id": "193273176",
+        "comment_content": "<p>I recalled that we also rely on cloud native services in Data Warehouse (BigQuery and others?). <ac:link><ri:user ri:userkey=\"8a770ce477aac4fa017816b548f400a9\" /></ac:link> , correct me if I'm wrong, but we don't have and don't plan a replacement/alternative for China?</p>"
+      },
+      {
+        "page_id": "193273176",
+        "comment_content": "<p>Radical thought: Is it necessary to do this?</p><p>The costs are very high. It is significantly more effort in development, maintenance and ops. </p><p>Do we have sufficient market research data to be sure that the China market wants the same features that we push in the west? Or would it maybe be more beneficial to provide solutions that are targeted specifically for the China market instead?</p><p>Not my area of expertise, i just wonder if someone has reflected on this?</p>"
+      }
+    ],
+    "confidence": 0.8,
+    "enabled": true,
+    "created_at": "2025-12-30T18:14:34.466800",
+    "updated_at": "2026-01-04T13:50:28.610944",
+    "migration_note": "Migrated from v1 to v2 format"
+  },
+  {
+    "id": "handle-medical-product-deployment-with-regulatory-compliance",
+    "name": "医疗产品部署需考虑法规遵从",
+    "description": "医疗产品的部署必须符合相关法规要求，包括地区合规性、版本控制和数据隔离。",
+    "tier": "domain",
+    "category": "business",
+    "severity": "error",
+    "rationale": "多条评论涉及医疗产品部署的合规性问题，包括不同地区的法规差异、版本控制和数据隔离。违反法规可能导致严重的法律后果。",
+    "examples": [
+      {
+        "violation": "在未获得批准的地区部署新版本的医疗产品。",
+        "fix": "确保在部署医疗产品之前，已获得相关地区的批准。"
+      },
+      {
+        "violation": "不同版本的医疗产品共享数据库。",
+        "fix": "确保不同版本的医疗产品使用独立的数据库，或通过 API 进行数据封装。"
+      },
+      {
+        "violation": "在部署中使用未经验证的依赖项",
+        "fix": "在部署前验证所有依赖项，并在出现安全问题时及时更新"
+      }
+    ],
+    "metadata": {
+      "scope": "document",
+      "detection": {
+        "type": "pattern_matching",
+        "min_occurrences": 1,
+        "context_lines": 0
+      },
+      "deduplication": {
+        "enabled": false
+      },
+      "skip_patterns": []
+    },
+    "sources": [
+      {
+        "page_id": "70991995",
+        "comment_content": "<p>is this even legally ok? technically you would deploy a new medical product where parts of the code are not approved in that region (just not yet activated)</p>"
+      },
+      {
+        "page_id": "70991995",
+        "comment_content": "<p>I miss some words about persistence. How do you ensure that several versions are compatible in shared resources like databases. Or do they not share anything?</p><p>I think all the isolation requirements will not help if you then use a shared database.</p>"
+      },
+      {
+        "page_id": "70991995",
+        "comment_content": "<p>If we consider EU and North American, how many legal regions do we have?</p>"
+      },
+      {
+        "page_id": "70991995",
+        "comment_content": "<p>What is the definition of trial and beta release? From a regulatory perspective there are only approved (e.g. CE marked, 510k cleared, etc.) and unapproved medical products. The unapproved ones must</p><ul style=\"list-style-type: square;\"><li>not be placed on the marked or put into service (=make generally <span style=\"color: rgb(0,51,102);\">reachable via a URL)</span></li><li>not be clinically used</li><li>not show approval marking (e.g. CE symbol)</li><li>show a warning such as “not intended for clinical use”</li></ul>"
+      },
+      {
+        "page_id": "70991995",
+        "comment_content": "<p>A third open topic is:</p><p>How (technically) and who from the organisation will the medical device be released? </p><ul style=\"list-style-type: square;\"><li>The currently Bensheim process has got a two step approach, 1st release step by QARC international registration, 2nd step by product management</li><li>Somehow there needs to be an overview which products are currently available in which market</li><li>There also needs to be a possibility to withdraw the software in a specific market</li><li>The approval for go-live in a specific market needs to be clearly restricted to specific roles and shall be done internally</li><li>A process needs to be documented for this topic(s)</li></ul>"
+      }
+    ],
+    "confidence": 0.9,
+    "enabled": true,
+    "created_at": "2025-12-30T18:14:34.467145",
+    "updated_at": "2026-01-04T13:50:28.610946",
+    "migration_note": "Migrated from v1 to v2 format"
+  },
+  {
+    "id": "deletion-logic-consistency-across-services",
+    "name": "跨服务删除逻辑应保持一致",
+    "description": "在涉及多个服务的系统中，删除逻辑应保持一致，并考虑数据保留策略的影响。",
+    "tier": "domain",
+    "category": "business",
+    "severity": "error",
+    "rationale": "评论指出删除逻辑应与之前的系统保持一致，并考虑特殊的数据保留策略，例如 PDF 报告的长期归档。",
+    "examples": [
+      {
+        "violation": "不同服务中的删除逻辑不一致，导致数据丢失或保留不当。",
+        "fix": "定义统一的删除逻辑，并考虑数据保留策略的影响。"
+      }
+    ],
+    "metadata": {
+      "scope": "document",
+      "detection": {
+        "type": "pattern_matching",
+        "min_occurrences": 1,
+        "context_lines": 0
+      },
+      "deduplication": {
+        "enabled": false
+      },
+      "skip_patterns": []
+    },
+    "sources": [
+      {
+        "page_id": "345349003",
+        "comment_content": "<p>the first feedback from SNS - we want to make sure, that deletion logic in document-storage works in the same way as before. If there is a special retention policy for PDF reports that forces us to keep this data even after account deletion (== forever) - it should be a solution, similar to order archiving. E.g, there will be another archiver, storing reports in archive-storage right before account deletion.</p>"
+      }
+    ],
+    "confidence": 0.5,
+    "enabled": true,
+    "created_at": "2025-12-30T18:14:34.467235",
+    "updated_at": "2026-01-04T13:50:28.610948",
+    "migration_note": "Migrated from v1 to v2 format"
+  }
+]

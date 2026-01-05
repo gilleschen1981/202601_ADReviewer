@@ -1,0 +1,267 @@
+/* ADReviewer Custom Styles */
+
+/* Loading Spinner */
+.spinner {
+    border: 3px solid #f3f4f6;
+    border-top: 3px solid #3b82f6;
+    border-radius: 50%;
+    width: 20px;
+    height: 20px;
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+/* Issue Score Badge Colors */
+.score-high {
+    background-color: #fee2e2;
+    color: #991b1b;
+    border: 1px solid #fca5a5;
+}
+
+.score-medium {
+    background-color: #fef3c7;
+    color: #92400e;
+    border: 1px solid #fcd34d;
+}
+
+.score-low {
+    background-color: #d1fae5;
+    color: #065f46;
+    border: 1px solid #6ee7b7;
+}
+
+/* Issue Card */
+.issue-card {
+    transition: all 0.2s ease;
+    cursor: pointer;
+}
+
+.issue-card:hover {
+    transform: translateX(4px);
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+}
+
+.issue-card.active {
+    background-color: #dbeafe;
+    border-left: 4px solid #3b82f6;
+}
+
+/* Review List Item */
+.review-item {
+    transition: all 0.2s ease;
+    cursor: pointer;
+}
+
+.review-item:hover {
+    background-color: #f3f4f6;
+    transform: translateX(2px);
+}
+
+.review-item.active {
+    background-color: #dbeafe;
+    border-left: 3px solid #3b82f6;
+}
+
+/* PDF Container */
+#pdfContainer {
+    /* 移除flex布局，使用普通滚动容器 */
+    text-align: center;
+    overflow: auto;
+}
+
+#pdfContainer > div {
+    /* 让内部div支持居中，同时允许滚动 */
+    display: inline-block;
+    text-align: left;
+}
+
+#pdfCanvas {
+    /* 移除max-width限制,允许canvas根据缩放比例自由缩放 */
+    display: block;
+}
+
+#highlightLayer {
+    /* SVG必须跟Canvas保持相同的缩放,否则坐标会错位 */
+    display: block;
+    /* SVG本身不响应鼠标事件，避免遮挡canvas */
+    pointer-events: none;
+}
+
+/* Highlight Rectangles */
+.highlight-rect {
+    fill: rgba(239, 68, 68, 0.2);
+    stroke: rgba(239, 68, 68, 0.8);
+    stroke-width: 2;
+    transition: all 0.2s ease;
+    /* 但是rect元素可以响应鼠标事件 */
+    pointer-events: auto;
+    cursor: pointer;
+}
+
+.highlight-rect.hidden-highlight {
+    fill: transparent;
+    stroke: transparent;
+    stroke-width: 0;
+}
+
+.highlight-rect:hover {
+    fill: rgba(239, 68, 68, 0.3);
+    stroke-width: 3;
+}
+
+.highlight-rect.active {
+    fill: rgba(59, 130, 246, 0.3);
+    stroke: rgba(59, 130, 246, 1);
+    stroke-width: 3;
+}
+
+/* Upload Area Drag State */
+#uploadArea.drag-over {
+    border-color: #3b82f6;
+    background-color: #eff6ff;
+}
+
+/* Scrollbar Styling */
+::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: #f1f5f9;
+    border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #cbd5e1;
+    border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #94a3b8;
+}
+
+/* Toast Notification */
+.toast {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    padding: 12px 20px;
+    border-radius: 8px;
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+    z-index: 1000;
+    animation: slideIn 0.3s ease-out;
+}
+
+.toast.success {
+    background-color: #10b981;
+    color: white;
+}
+
+.toast.error {
+    background-color: #ef4444;
+    color: white;
+}
+
+@keyframes slideIn {
+    from {
+        transform: translateX(400px);
+        opacity: 0;
+    }
+    to {
+        transform: translateX(0);
+        opacity: 1;
+    }
+}
+
+/* Empty State */
+#emptyState svg {
+    stroke-width: 1;
+}
+
+/* Mobile Responsive */
+@media (max-width: 768px) {
+    #pdfContainer {
+        max-height: 400px;
+    }
+
+    .issue-card {
+        font-size: 0.875rem;
+    }
+}
+
+/* Tooltip Styles */
+.custom-tooltip {
+    position: fixed;
+    background-color: rgba(31, 41, 55, 0.97);
+    color: white;
+    padding: 12px 16px;
+    border-radius: 8px;
+    font-size: 0.875rem;
+    line-height: 1.5;
+    max-width: 400px;
+    word-wrap: break-word;
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.2), 0 4px 6px -2px rgba(0, 0, 0, 0.1);
+    z-index: 9999;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.2s ease-in-out;
+}
+
+.custom-tooltip.show {
+    opacity: 1;
+}
+
+.custom-tooltip::before {
+    content: '';
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    border: 6px solid transparent;
+}
+
+.custom-tooltip.tooltip-top::before {
+    bottom: -12px;
+    border-top-color: rgba(31, 41, 55, 0.97);
+}
+
+.custom-tooltip.tooltip-bottom::before {
+    top: -12px;
+    border-bottom-color: rgba(31, 41, 55, 0.97);
+}
+
+.tooltip-trigger {
+    cursor: help;
+    position: relative;
+}
+
+/* Tooltip Content Formatting */
+.tooltip-content {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.tooltip-section {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.tooltip-section strong {
+    color: #93c5fd;
+    font-weight: 600;
+    font-size: 0.8125rem;
+    letter-spacing: 0.025em;
+}
+
+.tooltip-text {
+    color: #f3f4f6;
+    line-height: 1.5;
+    white-space: pre-wrap;
+    word-break: break-word;
+}
