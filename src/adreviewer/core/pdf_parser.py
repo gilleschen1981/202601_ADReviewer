@@ -175,6 +175,10 @@ class PDFParser:
         """
         results = []
 
+        # 防御性检查：如果search_text为None或空，直接返回空列表
+        if not search_text:
+            return results
+
         for block in self.text_blocks:
             # 过滤条件
             if page_num and block.page_num != page_num:

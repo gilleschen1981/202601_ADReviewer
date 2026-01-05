@@ -184,7 +184,11 @@
       "Bash(python3 -c \"import json, sys; data = json.load(sys.stdin); print(json.dumps(data[''''issues''''][0] if data.get(''''issues'''') else {}, indent=2))\")",
       "Bash(chmod +x /Users/yiming.chen/Desktop/_SourceCode/ADReviewer/start_webui.sh)",
       "Bash(python3 -c \"from src.adreviewer.utils.config import get_config; config = get_config\\(\\); print\\(''Config loaded successfully''\\); import os; common_exists = os.path.exists\\(''data/rules/common''\\); custom_exists = os.path.exists\\(''data/rules/custom''\\); print\\(f''common exists: {common_exists}''\\); print\\(f''custom exists: {custom_exists}''\\)\")",
-      "Bash(tree data/rules/ -L 1)"
+      "Bash(tree data/rules/ -L 1)",
+      "Bash(python test_truncation_fix.py)",
+      "Bash(python3 test_truncation_fix.py)",
+      "Bash(python3 test_truncation_simple.py)",
+      "Bash(ls -la *.md)"
     ]
   }
 }

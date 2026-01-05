@@ -66,3 +66,4 @@ node_modules/
 # test data
 data/backup/
 data/debug
+data/reviews/uploads

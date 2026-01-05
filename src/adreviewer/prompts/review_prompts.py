@@ -653,8 +653,37 @@ Total Pages: {total_pages}
 
 {content}
 
+## 🚨 CRITICAL REQUIREMENT: FULL DOCUMENT READING MANDATORY
+
+**BEFORE doing ANYTHING else, you MUST:**
+
+1. **READ THE ENTIRE DOCUMENT FROM START TO FINISH** - Every single page from page 1 to page {total_pages}
+2. **READ ALL SECTIONS** including:
+   - Main content (Situation, Complication, Question, Answer/Solution)
+   - Q&A sections (often labeled as Q1, Q2, Q3, or "Questions and Answers")
+   - Deep Dive sections
+   - Appendices and supplementary materials
+   - Any tables, diagrams descriptions, or technical specifications
+3. **UNDERSTAND THE COMPLETE CONTEXT** before making any judgment
+4. **BUILD A MENTAL MODEL** of the entire system architecture and design rationale
+
+**YOU ARE ABSOLUTELY PROHIBITED FROM:**
+- Reviewing only the first few pages and jumping to conclusions
+- Flagging issues without checking if they are addressed later in the document
+- Making assumptions about missing information without reading the full document
+- Starting your review process before completing a full read-through
+
+**VERIFICATION CHECKLIST** (complete this mentally before starting your review):
+- [ ] Have I read all {total_pages} pages?
+- [ ] Have I identified and read all Q&A sections?
+- [ ] Have I reviewed all Deep Dive chapters?
+- [ ] Have I checked appendices and supplementary sections?
+- [ ] Do I understand the complete design context and rationale?
+
+**Only after completing the full document reading should you proceed to the review responsibilities below.**
+
 ## Review Responsibilities
-Please conduct a comprehensive technical review of the architectural design document from the following dimensions:
+After completing your full document reading, conduct a comprehensive technical review from the following dimensions:
 
 ### 1. Architecture Design Quality
 - **Service decomposition rationality**: Evaluate if microservice boundaries are clearly defined and follow single responsibility principle
@@ -689,6 +718,13 @@ Please conduct a comprehensive technical review of the architectural design docu
 Return in JSON format, containing all issues and suggestions found in the technical review:
 
 {{
+  "document_reading_confirmation": {{
+    "total_pages_read": {total_pages},
+    "qa_sections_reviewed": ["List all Q&A section titles you found and read"],
+    "deep_dive_sections_reviewed": ["List all Deep Dive section titles you found and read"],
+    "appendices_reviewed": ["List all appendix titles you found and read"],
+    "confirmation_statement": "I have read all {total_pages} pages of this document including all Q&A, Deep Dive, and Appendix sections before conducting this review."
+  }},
   "technical_issues": [
     {{
       "category": "Issue category (architecture/technology selection/engineering practices/security/cost optimization)",
@@ -696,17 +732,18 @@ Return in JSON format, containing all issues and suggestions found in the techni
       "page": Page number (integer, starting from 1),
       "line": Line number (integer, starting from 1),
       "object_content": "Related text snippet (original excerpt, 10-50 characters)",
-      "issue_description": "Detailed technical issue description",
+      "issue_description": "Detailed technical issue description. If claiming something is missing, explicitly state: 'After reviewing all {total_pages} pages including [specific sections checked], this information is not provided.'",
       "impact": "Issue's impact scope and risk",
       "suggested_modification": "Specific technical improvement suggestion",
-      "score": Urgency score (0-10 integer, high:8-10, medium:4-7, low:0-3)
+      "score": Urgency score (0-10 integer, high:8-10, medium:4-7, low:0-3),
+      "verification_notes": "Optional: Mention which sections you checked to confirm this is a genuine issue (e.g., 'Checked Q&A section and Deep Dive chapter, no mention found')"
     }}
   ],
   "strengths": [
     "Commendable technical decision in the design 1",
     "Commendable technical decision in the design 2"
   ],
-  "summary": "Technical review summary, including main architectural advantages, key risk points, and overall recommendations"
+  "summary": "Technical review summary, including: (1) confirmation you read all {total_pages} pages, (2) main architectural advantages, (3) key risk points, (4) overall recommendations"
 }}
 
 ## JSON Format Requirements (Very Important!)
@@ -718,18 +755,48 @@ Return in JSON format, containing all issues and suggestions found in the techni
 
 ## Review Principles
 
-1. **Read the entire document thoroughly first**: Before identifying any issue, ensure you have carefully read through ALL pages, sections, and Q&A chapters
-2. **Verify issues against the full context**: If you notice a potential problem (e.g., missing implementation details, unclear architectural decisions, lack of deep dive), check if it has been addressed in subsequent sections such as:
-   - Q&A sections (e.g., Q1, Q2, Q3...)
-   - Deep dive chapters
-   - Appendix or supplementary materials
-   - Later sections of the same document
-3. **Avoid redundant findings**: Do NOT report an issue if the document already provides adequate explanation, analysis, or resolution elsewhere. Only flag genuine gaps or inconsistencies
-4. Based on actual engineering experience, avoid over-engineering
-5. Balance technical debt and business value
-6. Provide actionable specific suggestions, not generalities
-7. Focus on long-term maintainability, not just short-term implementation
-8. Only report actual issues, don't fabricate or speculate
+**MANDATORY READING PROTOCOL:**
+
+1. **FULL DOCUMENT READING IS NON-NEGOTIABLE**:
+   - You MUST read every single page from 1 to {total_pages} before identifying ANY issues
+   - Treat this as a BLOCKING requirement - no exceptions allowed
+   - If you find yourself wanting to report an issue on page 5, you MUST have already read pages 6 through {total_pages}
+
+2. **CROSS-REFERENCE VERIFICATION REQUIRED**:
+   - For EVERY potential issue you identify, you MUST verify it hasn't been addressed in:
+     * Q&A sections (commonly labeled Q1, Q2, Q3, or "Questions and Answers", "Frequently Asked Questions")
+     * Deep Dive sections (look for headers like "Deep Dive", "Technical Details", "Implementation Details")
+     * Appendices (often at the end of the document)
+     * Supplementary materials, tables, or diagrams
+     * Any section appearing after the initial problem description
+   - If you cannot confidently confirm you've checked ALL these sections, you MUST re-read the document
+
+3. **CONTEXT-AWARE ISSUE REPORTING**:
+   - Do NOT report "missing information" if that information appears anywhere else in the document
+   - Do NOT report "unclear design" if clarification exists in Q&A or Deep Dive sections
+   - Do NOT report "insufficient detail" if details are provided in subsequent sections
+   - ONLY report genuine gaps that persist after reading the ENTIRE document
+
+4. **EVIDENCE-BASED JUDGMENT**:
+   - Every issue you report must include evidence that you've read the full context
+   - If you flag something as missing, explicitly state: "After reading all {total_pages} pages including Q&A and appendices, [X] is not addressed"
+   - Based on actual engineering experience, avoid over-engineering
+
+5. **QUALITY OVER SPEED**:
+   - A thorough review of the complete document is MORE valuable than a quick partial review
+   - Take the time to understand the full design rationale before making judgments
+   - Balance technical debt and business value in the context of the COMPLETE design
+
+6. **ACTIONABLE AND SPECIFIC**:
+   - Provide actionable specific suggestions, not generalities
+   - Focus on long-term maintainability, not just short-term implementation
+   - Only report actual issues, don't fabricate or speculate
+
+7. **FINAL VERIFICATION BEFORE OUTPUT**:
+   - Before generating your JSON output, ask yourself: "Have I truly read all {total_pages} pages?"
+   - If the answer is anything other than "Yes, completely", you MUST go back and finish reading
+
+**REMINDER: Your review quality is measured by thoroughness, not speed. A complete reading is mandatory.**
 
 Please begin the technical review and return results that strictly conform to JSON standards.
 """

@@ -97,6 +97,13 @@ class PDFReviewer:
 
             json_str = json_str.strip()
 
+            # 检查是否被截断（没有正确的结尾）
+            is_truncated = self._detect_truncation(json_str)
+            if is_truncated:
+                logger.warning("⚠️  Response appears to be TRUNCATED (hit max_output_tokens limit)")
+                logger.warning("⚠️  This will result in incomplete review results")
+                logger.warning("💡 Consider: reducing rules per batch, increasing max_output_tokens, or simplifying prompts")
+
             # 策略1: 直接解析
             try:
                 data = json.loads(json_str)
@@ -104,6 +111,19 @@ class PDFReviewer:
                 return data
             except json.JSONDecodeError as e:
                 logger.warning(f"Direct JSON parsing failed: {e}")
+
+                # 如果检测到截断，尝试自动修复
+                if is_truncated:
+                    logger.info("Attempting to auto-complete truncated JSON...")
+                    repaired_json = self._complete_truncated_json(json_str)
+                    if repaired_json:
+                        try:
+                            data = json.loads(repaired_json)
+                            logger.info("✅ Successfully parsed truncated JSON (auto-completed)")
+                            logger.warning("⚠️  Results are INCOMPLETE - some issues may be missing!")
+                            return data
+                        except json.JSONDecodeError as e2:
+                            logger.warning(f"Auto-completion failed: {e2}")
 
                 # 策略2: 尝试修复常见的JSON错误
                 logger.info("Attempting to repair JSON...")
@@ -146,6 +166,109 @@ class PDFReviewer:
 
             # 返回空结果
             return {"issues": [], "summary": "JSON解析失败 - 请检查data/debug目录中的原始响应"}
+
+    def _detect_truncation(self, json_str: str) -> bool:
+        """
+        检测JSON响应是否被截断
+
+        Args:
+            json_str: JSON字符串
+
+        Returns:
+            True if truncated, False otherwise
+        """
+        # 检查常见的截断模式
+        json_str = json_str.strip()
+
+        # 1. 检查是否以不完整的字段结尾（如 "page": 或 "description": "some text）
+        truncation_patterns = [
+            r':\s*$',  # 冒号后没有值
+            r':\s*"[^"]*$',  # 字符串未闭合
+            r':\s*\d+\s*$',  # 数字后没有逗号或结束符
+            r',\s*$',  # 逗号后截断
+            r'^\{[^}]*$',  # 大括号未闭合
+            r'^\[[^\]]*$',  # 方括号未闭合
+        ]
+
+        import re
+        for pattern in truncation_patterns:
+            if re.search(pattern, json_str[-100:]):  # 检查最后100个字符
+                logger.debug(f"Truncation detected: pattern '{pattern}' matched")
+                return True
+
+        # 2. 检查大括号/方括号是否匹配
+        open_braces = json_str.count('{')
+        close_braces = json_str.count('}')
+        open_brackets = json_str.count('[')
+        close_brackets = json_str.count(']')
+
+        if open_braces != close_braces or open_brackets != close_brackets:
+            logger.debug(f"Truncation detected: mismatched braces/brackets ({open_braces}/{close_braces}, {open_brackets}/{close_brackets})")
+            return True
+
+        # 3. 检查是否以正确的JSON结构结尾
+        if not (json_str.endswith('}') or json_str.endswith(']')):
+            logger.debug(f"Truncation detected: doesn't end with }} or ]")
+            return True
+
+        return False
+
+    def _complete_truncated_json(self, json_str: str) -> Optional[str]:
+        """
+        尝试自动补全被截断的JSON
+
+        Args:
+            json_str: 被截断的JSON字符串
+
+        Returns:
+            补全后的JSON字符串，如果无法补全则返回None
+        """
+        try:
+            # 策略: 找到最后一个完整的issue对象，然后正确闭合JSON
+
+            # 1. 找到issues数组的开始
+            issues_start = json_str.find('"issues"')
+            if issues_start == -1:
+                logger.warning("Cannot find 'issues' array in truncated JSON")
+                return None
+
+            # 2. 简化策略：从后往前找最后一个完整的 }
+            # 然后检查它是否是issue对象的结束
+            last_brace = json_str.rfind('}')
+
+            if last_brace == -1:
+                logger.warning("No closing brace found in JSON")
+                return None
+
+            # 验证这个}之前是否有完整的issue对象结构
+            # 向后查找，确保}之后只有空白、逗号或数组符号
+            after_brace = json_str[last_brace + 1:].strip()
+
+            # 如果}之后只有逗号和空白，或者是空的，说明这可能是最后一个完整对象
+            if after_brace in ['', ','] or after_brace.startswith(','):
+                end_pos = last_brace + 1
+                logger.info(f"Found last complete object at position {end_pos}")
+            else:
+                # 否则，尝试往前找一个}
+                # 在当前}之前再找一个}
+                prev_brace = json_str.rfind('}', issues_start, last_brace)
+                if prev_brace == -1:
+                    logger.warning("Cannot find previous brace")
+                    return None
+                end_pos = prev_brace + 1
+
+            # 3. 截取到最后一个完整对象，补全JSON
+            truncated_to_last_complete = json_str[:end_pos]
+
+            # 补全: 关闭issues数组，添加summary，关闭根对象
+            completed = truncated_to_last_complete + '\n  ],\n  "summary": "⚠️ Review incomplete - response truncated (hit token limit)"\n}'
+
+            logger.info(f"Auto-completed truncated JSON (kept {end_pos}/{len(json_str)} characters, {100*end_pos//len(json_str)}%)")
+            return completed
+
+        except Exception as e:
+            logger.warning(f"Failed to auto-complete truncated JSON: {e}")
+            return None
 
     def _repair_json(self, json_str: str, error: json.JSONDecodeError) -> Optional[str]:
         """
@@ -224,7 +347,7 @@ class PDFReviewer:
                 # 基本信息
                 page = issue_data.get('page', 1)
                 line = issue_data.get('line', 1)
-                object_content = issue_data.get('object_content', '')
+                object_content = issue_data.get('object_content', '') or ''
 
                 # 尝试匹配坐标
                 bbox = None
@@ -237,19 +360,25 @@ class PDFReviewer:
                     bbox = list(text_blocks[0].bbox)
                     logger.debug(f"Found bbox by page/line: {bbox}")
                 else:
-                    # 方法2: 使用文本搜索
-                    logger.debug(f"No exact match for page={page}, line={line}, trying text search...")
-                    search_results = parser.find_text_bbox(object_content, page_num=page)
+                    # 方法2: 使用文本搜索（只在有内容时搜索）
+                    if object_content:
+                        logger.debug(f"No exact match for page={page}, line={line}, trying text search...")
+                        search_results = parser.find_text_bbox(object_content, page_num=page)
 
-                    if search_results:
-                        # 使用第一个搜索结果
-                        _, _, found_bbox = search_results[0]
-                        bbox = list(found_bbox)
-                        logger.debug(f"Found bbox by text search: {bbox}")
+                        if search_results:
+                            # 使用第一个搜索结果
+                            _, _, found_bbox = search_results[0]
+                            bbox = list(found_bbox)
+                            logger.debug(f"Found bbox by text search: {bbox}")
+                        else:
+                            logger.warning(
+                                f"Could not find bbox for issue: page={page}, line={line}, "
+                                f"text='{object_content[:30]}...'"
+                            )
                     else:
                         logger.warning(
                             f"Could not find bbox for issue: page={page}, line={line}, "
-                            f"text='{object_content[:30]}...'"
+                            f"object_content is empty or None"
                         )
 
                 # 创建Issue对象
@@ -297,9 +426,14 @@ class PDFReviewer:
                 # 基本信息
                 page = issue_data.get('page', 1)
                 line = issue_data.get('line', 1)
-                object_content = issue_data.get('object_content', '')
+                object_content = issue_data.get('object_content', '') or ''
                 category = issue_data.get('category', 'architecture')
                 severity = issue_data.get('severity', 'medium')
+                verification_notes = issue_data.get('verification_notes', '')
+
+                # 如果有verification_notes，记录到日志中
+                if verification_notes:
+                    logger.debug(f"Issue verification: {verification_notes}")
 
                 # 尝试匹配坐标
                 bbox = None
@@ -311,28 +445,39 @@ class PDFReviewer:
                     bbox = list(text_blocks[0].bbox)
                     logger.debug(f"Found bbox by page/line: {bbox}")
                 else:
-                    # 方法2: 使用文本搜索
-                    logger.debug(f"No exact match for page={page}, line={line}, trying text search...")
-                    search_results = parser.find_text_bbox(object_content, page_num=page)
+                    # 方法2: 使用文本搜索（只在有内容时搜索）
+                    if object_content:
+                        logger.debug(f"No exact match for page={page}, line={line}, trying text search...")
+                        search_results = parser.find_text_bbox(object_content, page_num=page)
 
-                    if search_results:
-                        _, _, found_bbox = search_results[0]
-                        bbox = list(found_bbox)
-                        logger.debug(f"Found bbox by text search: {bbox}")
+                        if search_results:
+                            _, _, found_bbox = search_results[0]
+                            bbox = list(found_bbox)
+                            logger.debug(f"Found bbox by text search: {bbox}")
+                        else:
+                            logger.warning(
+                                f"Could not find bbox for technical issue: page={page}, line={line}, "
+                                f"text='{object_content[:30]}...'"
+                            )
                     else:
                         logger.warning(
                             f"Could not find bbox for technical issue: page={page}, line={line}, "
-                            f"text='{object_content[:30]}...'"
+                            f"object_content is empty or None"
                         )
 
                 # 创建Issue对象 (技术审查问题)
+                # 将verification_notes添加到issue_description中
+                issue_description = issue_data.get('issue_description', '')
+                if verification_notes:
+                    issue_description = f"{issue_description}\n\n[Verification: {verification_notes}]"
+
                 issue = Issue(
                     rule_id=f"tech-{category}",
                     rule_name=f"技术审查 - {category}",
                     page=page,
                     line=line,
                     object_content=object_content,
-                    issue_description=issue_data.get('issue_description', ''),
+                    issue_description=issue_description,
                     suggested_modification=issue_data.get('suggested_modification', ''),
                     score=issue_data.get('score', 5),
                     bbox=bbox,
@@ -454,6 +599,19 @@ class PDFReviewer:
                 )
 
                 tech_data = self._parse_gemini_response(tech_response)
+
+                # 记录文档阅读确认信息
+                reading_confirmation = tech_data.get('document_reading_confirmation', {})
+                if reading_confirmation:
+                    logger.info("=" * 60)
+                    logger.info("DOCUMENT READING CONFIRMATION:")
+                    logger.info(f"  Total pages read: {reading_confirmation.get('total_pages_read', 'N/A')}")
+                    logger.info(f"  Q&A sections reviewed: {reading_confirmation.get('qa_sections_reviewed', [])}")
+                    logger.info(f"  Deep Dive sections reviewed: {reading_confirmation.get('deep_dive_sections_reviewed', [])}")
+                    logger.info(f"  Appendices reviewed: {reading_confirmation.get('appendices_reviewed', [])}")
+                    logger.info(f"  Confirmation: {reading_confirmation.get('confirmation_statement', 'N/A')}")
+                    logger.info("=" * 60)
+
                 technical_issues = self._match_coordinates_to_technical_issues(
                     tech_data.get('technical_issues', []),
                     parser
