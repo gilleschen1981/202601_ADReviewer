@@ -188,7 +188,16 @@
       "Bash(python test_truncation_fix.py)",
       "Bash(python3 test_truncation_fix.py)",
       "Bash(python3 test_truncation_simple.py)",
-      "Bash(ls -la *.md)"
+      "Bash(ls -la *.md)",
+      "Skill(create-company-ppt)",
+      "Skill(create-company-ppt:*)",
+      "Read(//Users/yiming.chen/Documents/PPT_Templates/**)",
+      "Skill(pptx)",
+      "Skill(pptx:*)",
+      "Bash(soffice --headless --convert-to pdf --outdir /tmp/adreviewer_ppt ~/Documents/PPT_Templates/company_template_standard.pptx)",
+      "Bash(python3 /Users/yiming.chen/.claude/skills/pptx/scripts/rearrange.py ~/Documents/PPT_Templates/company_template_standard.pptx /tmp/adreviewer_ppt/working.pptx 0,17,17,37,27,34,27,52)",
+      "Bash(python3 /Users/yiming.chen/.claude/skills/pptx/scripts/inventory.py /tmp/adreviewer_ppt/working.pptx /tmp/adreviewer_ppt/text-inventory.json)",
+      "Bash(python3 /Users/yiming.chen/.claude/skills/pptx/scripts/replace.py /tmp/adreviewer_ppt/working.pptx /tmp/adreviewer_ppt/replacement-text.json ~/Desktop/ADReviewer_Presentation.pptx)"
     ]
   }
 }

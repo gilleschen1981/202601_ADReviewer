@@ -20,7 +20,7 @@ class Config(BaseSettings):
     # GCP配置
     google_cloud_project: str = ""
     google_cloud_location: str = "us-central1"
-    gemini_model: str = "gemini-1.5-pro"
+    gemini_model: str = "gemini-2.0-flash-exp"
 
     # 规则生成配置
     rule_generation_batch_size: int = 100
