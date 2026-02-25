@@ -197,7 +197,8 @@
       "Bash(soffice --headless --convert-to pdf --outdir /tmp/adreviewer_ppt ~/Documents/PPT_Templates/company_template_standard.pptx)",
       "Bash(python3 /Users/yiming.chen/.claude/skills/pptx/scripts/rearrange.py ~/Documents/PPT_Templates/company_template_standard.pptx /tmp/adreviewer_ppt/working.pptx 0,17,17,37,27,34,27,52)",
       "Bash(python3 /Users/yiming.chen/.claude/skills/pptx/scripts/inventory.py /tmp/adreviewer_ppt/working.pptx /tmp/adreviewer_ppt/text-inventory.json)",
-      "Bash(python3 /Users/yiming.chen/.claude/skills/pptx/scripts/replace.py /tmp/adreviewer_ppt/working.pptx /tmp/adreviewer_ppt/replacement-text.json ~/Desktop/ADReviewer_Presentation.pptx)"
+      "Bash(python3 /Users/yiming.chen/.claude/skills/pptx/scripts/replace.py /tmp/adreviewer_ppt/working.pptx /tmp/adreviewer_ppt/replacement-text.json ~/Desktop/ADReviewer_Presentation.pptx)",
+      "Bash(python3 -c \"\nimport json, os, glob\n\nfiles = glob.glob\\(''page_*.json''\\)\ntotal_comments = 0\ncomment_counts = []\n\nfor f in sorted\\(files\\):\n    with open\\(f\\) as fp:\n        data = json.load\\(fp\\)\n    count = len\\(data.get\\(''comments'', []\\)\\)\n    comment_counts.append\\(\\(f, count\\)\\)\n    total_comments += count\n\navg = total_comments / len\\(files\\) if files else 0\n\nprint\\(f''Total pages: {len\\(files\\)}''\\)\nprint\\(f''Total comments: {total_comments}''\\)\nprint\\(f''Average comments per page: {avg:.2f}''\\)\nprint\\(\\)\n\n# distribution\nfrom collections import Counter\ndist = Counter\\(c for _, c in comment_counts\\)\nprint\\(''Comment count distribution:''\\)\nfor k in sorted\\(dist.keys\\(\\)\\):\n    print\\(f''  {k} comments: {dist[k]} pages''\\)\n\nprint\\(\\)\nprint\\(''Top 10 pages by comment count:''\\)\nfor f, c in sorted\\(comment_counts, key=lambda x: -x[1]\\)[:10]:\n    print\\(f''  {f}: {c} comments''\\)\n\")"
     ]
   }
 }
